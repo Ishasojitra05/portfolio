@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Isha Sojitra — Designer & Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #FAFAF8;
+      --fg: #1A1A18;
+      --mid: #6B6B65;
+      --accent: #C8A96E;
+      --light: #F0EFE9;
+      --border: #E2E0D8;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(250,250,248,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      color: var(--fg);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--mid);
+      font-size: 0.875rem; font-weight: 400; letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--fg); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 8rem 3rem 5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      max-width: 14ch;
+    }
+    .hero h1 em {
+      font-style: italic; color: var(--accent);
+    }
+    .hero-sub {
+      margin-top: 2rem;
+      max-width: 42ch;
+      color: var(--mid);
+      font-size: 1.05rem;
+      font-weight: 300;
+    }
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block; padding: 0.75rem 1.75rem;
+      text-decoration: none; font-size: 0.875rem; font-weight: 500;
+      border-radius: 2px; transition: all 0.2s; cursor: pointer;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary { background: var(--fg); color: var(--white); }
+    .btn-primary:hover { background: #333; }
+    .btn-secondary { border: 1px solid var(--border); color: var(--fg); background: transparent; }
+    .btn-secondary:hover { border-color: var(--fg); }
+    .hero-scroll {
+      margin-top: 4rem;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--mid); display: flex; align-items: center; gap: 0.75rem;
+    }
+    .hero-scroll::before {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--border);
+    }
+
+    /* SECTION DEFAULTS */
+    section { padding: 6rem 3rem; border-bottom: 1px solid var(--border); }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 2.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .section-label::after {
+      content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--accent); opacity: 0.4;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.1; letter-spacing: -0.025em;
+      max-width: 20ch; margin-bottom: 2rem;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: start; margin-top: 3rem;
+    }
+    .about-text p {
+      color: var(--mid); font-weight: 300; font-size: 1.05rem;
+      line-height: 1.8; margin-bottom: 1.25rem;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem; color: var(--fg); letter-spacing: -0.03em;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--mid); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.25rem; }
+    .about-skills {}
+    .skill-group { margin-bottom: 2rem; }
+    .skill-group h4 { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.75rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      background: var(--light); padding: 0.35rem 0.85rem;
+      font-size: 0.8rem; border-radius: 1px; color: var(--fg);
+    }
+
+    /* WORK */
+    .work-filter {
+      display: flex; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 0.4rem 1rem; border: 1px solid var(--border);
+      background: none; font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase;
+      cursor: pointer; border-radius: 1px; color: var(--mid);
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--fg); color: var(--white); border-color: var(--fg); }
+
+    .work-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .work-item {
+      position: relative; overflow: hidden; background: var(--light);
+      border-radius: 2px; cursor: pointer;
+    }
+    .work-item img, .work-item video {
+      width: 100%; display: block;
+      aspect-ratio: 4/3; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .work-item:hover img, .work-item:hover video { transform: scale(1.04); }
+    .work-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(26,26,24,0.85));
+      padding: 2rem 1.25rem 1.25rem;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .work-item:hover .work-overlay { opacity: 1; }
+    .work-overlay-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+    .work-overlay-title { color: #fff; font-size: 0.95rem; margin-top: 0.25rem; font-weight: 400; }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(26,26,24,0.95);
+      z-index: 200; display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .lightbox.active { opacity: 1; pointer-events: all; }
+    .lightbox-inner { position: relative; max-width: 90vw; max-height: 90vh; }
+    .lightbox-inner img, .lightbox-inner video { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 2px; }
+    .lightbox-close {
+      position: fixed; top: 1.5rem; right: 1.5rem;
+      background: none; border: none; color: #fff; font-size: 2rem;
+      cursor: pointer; line-height: 1; opacity: 0.7; transition: opacity 0.2s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+    .lightbox-caption {
+      color: rgba(255,255,255,0.6); font-size: 0.8rem; margin-top: 0.75rem; text-align: center;
+    }
+
+    /* EXPERIENCE */
+    .exp-list { margin-top: 2rem; }
+    .exp-item {
+      display: grid; grid-template-columns: 200px 1fr;
+      gap: 2rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border);
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-meta {}
+    .exp-period { font-size: 0.78rem; color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; }
+    .exp-company { font-size: 0.85rem; color: var(--mid); margin-top: 0.25rem; }
+    .exp-body {}
+    .exp-role { font-family: 'DM Serif Display', serif; font-size: 1.35rem; margin-bottom: 0.75rem; }
+    .exp-desc { font-size: 0.9rem; color: var(--mid); font-weight: 300; line-height: 1.7; }
+    .exp-desc li { margin-left: 1.25rem; margin-bottom: 0.4rem; }
+
+    /* RESUME */
+    #resume { text-align: center; }
+    .resume-embed {
+      margin: 2rem auto 0;
+      max-width: 860px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .resume-embed iframe { width: 100%; height: 680px; border: none; display: block; }
+    .resume-dl { margin-top: 1.5rem; }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    }
+    .contact-info { }
+    .contact-info p { color: var(--mid); font-weight: 300; font-size: 1.05rem; line-height: 1.8; margin-bottom: 2rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none; color: var(--fg); font-size: 0.95rem;
+      padding: 1rem 1.25rem; border: 1px solid var(--border);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .contact-link:hover { border-color: var(--fg); background: var(--light); }
+    .contact-link-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mid); display: block; margin-bottom: 0.2rem; }
+    .contact-link-val { font-weight: 500; }
+    .contact-form {}
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid); margin-bottom: 0.5rem; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 0.875rem 1rem;
+      border: 1px solid var(--border); background: var(--white);
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--fg);
+      outline: none; border-radius: 2px; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--fg); }
+    .form-group textarea { height: 130px; resize: vertical; }
+
+    /* FOOTER */
+    footer {
+      padding: 2.5rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.8rem; color: var(--mid);
+    }
+    .footer-name { font-family: 'DM Serif Display', serif; font-size: 1rem; color: var(--fg); }
+
+    /* HAMBURGER */
+    .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--fg); transition: all 0.3s; }
+
+    @media (max-width: 800px) {
+      nav { padding: 0 1.5rem; }
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none; position: fixed; top: 60px; left: 0; right: 0;
+        background: var(--bg); flex-direction: column; gap: 0;
+        border-bottom: 1px solid var(--border); padding: 1rem 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { padding: 0; }
+      .nav-links a { display: block; padding: 0.75rem 1.5rem; }
+      .hero { padding: 7rem 1.5rem 4rem; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 2rem 1.5rem; }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 500px) {
+      .work-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Isha Sojitra</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="border-bottom:1px solid var(--border); padding:0;">
+  <div class="hero">
+    <p class="hero-eyebrow">Graphic Designer &amp; Creative</p>
+    <h1>Designing with<br/><em>intention,</em><br/>building with craft.</h1>
+    <p class="hero-sub">I turn ideas into clean, purposeful visual experiences — from social creatives to full product interfaces.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+    </div>
+    <p class="hero-scroll">Scroll to explore</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About Me</p>
+  <h2 class="section-title">A designer who codes, a developer who designs.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Hi, I'm Isha — a graphic Designer currently completing my B.Tech in Computer Engineering at Pandit Deendayal Energy University, Gandhinagar (CGPA 8.5/10, graduating June 2026).</p>
+      <p>My work lives at the intersection of design and engineering. I care deeply about visual consistency, accessible interfaces, and experiences that feel effortless to use. Whether I'm crafting brand creatives in Figma or building responsive React applications, I bring the same attention to detail to every pixel.</p>
+      <p>Currently creating social media visuals and marketing graphics at SpryBit, and previously led a full e-commerce redesign at Happiness Pro. I hold a Google UX Design Certificate and love turning complex problems into simple, beautiful solutions.</p>
+      <div class="about-stats">
+        <div class="stat-item"><div class="stat-num">2+</div><div class="stat-label">Years Designing</div></div>
+        <div class="stat-item"><div class="stat-num">20+</div><div class="stat-label">Creatives Made</div></div>
+        <div class="stat-item"><div class="stat-num">8.5</div><div class="stat-label">CGPA / 10</div></div>
+        <div class="stat-item"><div class="stat-num">3+</div><div class="stat-label">Live Projects</div></div>
+      </div>
+    </div>
+    <div class="about-skills">
+      <div class="skill-group">
+        <h4>Design</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Adobe XD</span>
+          <span class="skill-tag">Adobe Illustrator</span>
+          <span class="skill-tag">Canva</span>
+          <span class="skill-tag">Wireframing</span>
+          <span class="skill-tag">Prototyping</span>
+          <span class="skill-tag">User Research</span>
+          <span class="skill-tag">Responsive Design</span>
+          <span class="skill-tag">Logo Design</span>
+        </div>
+      </div>
+    
+      <div class="skill-group">
+        <h4>Certificates</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Google UX Design</span>
+          <span class="skill-tag">React JS — Udemy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <p class="section-label">Selected Work</p>
+  <h2 class="section-title">Brand creatives, social content &amp; UI design.</h2>
+
+  <div class="work-filter">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="image">Images</button>
+    <button class="filter-btn" data-filter="video">Videos</button>
+  </div>
+
+  <div class="work-grid" id="workGrid">
+
+    <!-- IMAGES -->
+    <div class="work-item" data-type="image" onclick="openLightbox('1.png','Social Creative')">
+      <img src="1.png" alt="Social Creative 1" loading="lazy"/>
+      <div class="work-overlay">
+        <div class="work-overlay-label">Social Creative</div>
+        <div class="work-overlay-title">Brand Visual</div>
+      </div>
+    </div>
+
+    <div class="work-item" data-type="image" onclick="openLightbox('3.png','Social Creative')">
+      <img src="3.png" alt="Social Creative 2" loading="lazy"/>
+      <div class="work-overlay">
+        <div class="work-overlay-label">Social Creative</div>
+        <div class="work-overlay-title">Brand Visual</div>
+      </div>
+    </div>
+
+    <div class="work-item" data-type="image" onclick="openLightbox('4.png','Social Creative')">
+      <img src="4.png" alt="Social Creative 3" loading="lazy"/>
+      <div class="work-overlay">
+        <div class="work-overlay-label">Social Creative</div>
+        <div class="work-overlay-title">Brand Visual</div>
+      </div>
+    </div>
+
+    <div class="work-item" data-type="image" onclick="openLightbox('A Home filled with Love helps you Find Yourself..png','Social Creative')">
+      <img src="A Home filled with Love helps you Find Yourself..png" alt="Social Creative 4" loading="lazy"/>
+      <div class="work-overlay">
+        <div class="work-overlay-label">Social Creative</div>
+        <div class="work-overlay-title">Brand Visual</div>
+      </div>
+    </div>
+
+    <div class="work-item" data-type="image" onclick="openLightbox('An escape for the weekend, A home for a lifetime!.png','Design Poster')">
+      <img src="An escape for the weekend, A home for a lifetime!.png" alt="Poster" loading="lazy"/>
+      <div class="work-overlay">
+        <div class="work-overlay-label">Design Poster</div>
+        <div class="work-overlay-title">Brand Visual</div>
+      </div>
+    </div>
+
+    <div class="work-item" data-type="image" onclick="openLightbox('gt.png','Story Creative')">
+      <img src="gt.png" alt="Story Creative" loading="lazy"/>
+      <div class="work-overlay">
+        <div class="work-overlay-label">Story Creative</div>
+        <div class="work-overlay-title">Instagram Story</div>
+      </div>
+    </div>
+
+    <div class="work-item" data-type="image" onclick="openLightbox('jsg-post.png','Real Estate Creative')">
+      <img src="jsg-post.png" alt="A Home filled with Love" loading="lazy"/>
+      <div class="work-overlay">
+        <div class="work-overlay-label">Real Estate</div>
+        <div class="work-overlay-title">A Home Filled with Love</div>
+      </div>
+    </div>
+
+    <div class="work-item" data-type="image" onclick="openLightbox('jsg-post.png','Real Estate Creative')">
+      <img src="jsg-post.png" alt="An escape for the weekend" loading="lazy"/>
+      <div class="work-overlay">
+        <div class="work-overlay-label">Real Estate</div>
+        <div class="work-overlay-title">An Escape for the Weekend</div>
+      </div>
+    </div>
+
+    <div class="work-item" data-type="image" onclick="openLightbox('Landscape that makes You feel Alive.png','Nature Visual')">
+      <img src="Landscape that makes You feel Alive.png" alt="Landscape that makes you feel alive" loading="lazy"/>
+      <div class="work-overlay">
+        <div class="work-overlay-label">Lifestyle</div>
+        <div class="work-overlay-title">Landscape that Makes You Feel Alive</div>
+      </div>
+    </div>
+
+    
+    <div class="work-item" data-type="image" onclick="openLightbox('Space that says Calm.png','Event Graphic')">
+      <img src="Space that says Calm.png" alt="Modi Graphic" loading="lazy"/>
+      <div class="work-overlay">
+        <div class="work-overlay-label">Real Estate</div>
+        <div class="work-overlay-title">peace</div>
+      </div>
+    </div>
+
+    <!-- VIDEOS -->
+    <div class="work-item" data-type="video" onclick="openVideoLightbox('Don’t buy a HOME until you know this! Most buyers only see the price... But the real cost is Price Possession time Society amenities Location growth Resale value A cheaper HOME today can cost you .mp4','Story Reel')">
+      <video src="Don’t buy a HOME until you know this! Most buyers only see the price... But the real cost is Price Possession time Society amenities Location growth Resale value A cheaper HOME today can cost you .mp4" muted loop playsinline preload="metadata" style="pointer-events:none;"></video>
+      <div class="work-overlay" style="opacity:1; background: linear-gradient(transparent, rgba(26,26,24,0.7));">
+        <div class="work-overlay-label">▶ Video Reel</div>
+        <div class="work-overlay-title">Story Reel</div>
+      </div>
+    </div>
+
+    <div class="work-item" data-type="video" onclick="openVideoLightbox('Monday Mantra.mp4','Monday Mantra')">
+      <video src="Monday Mantra.mp4" muted loop playsinline preload="metadata" style="pointer-events:none;"></video>
+      <div class="work-overlay" style="opacity:1; background: linear-gradient(transparent, rgba(26,26,24,0.7));">
+        <div class="work-overlay-label">▶ Motion</div>
+        <div class="work-overlay-title">Monday Mantra</div>
+      </div>
+    </div>
+
+    <div class="work-item" data-type="video" onclick="openVideoLightbox('Nature. Luxury. Pure Escape. only @ Arcadia Greens @solidsenseinfraspace 88-66-77-9710.mp4')">
+      <video src="Nature. Luxury. Pure Escape. only @ Arcadia Greens @solidsenseinfraspace 88-66-77-9710.mp4" muted loop playsinline preload="metadata" style="pointer-events:none;"></video>
+      <div class="work-overlay" style="opacity:1; background: linear-gradient(transparent, rgba(26,26,24,0.7));">
+        <div class="work-overlay-label">▶ Real Estate</div>
+        <div class="work-overlay-title">Nature. Luxury. Pure Escape.</div>
+      </div>
+    </div>
+
+  
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Experience</p>
+  <h2 class="section-title">Where I've built my craft.</h2>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Dec 2025 — Present</div>
+        <div class="exp-company">SpryBit</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">UI/UX Designer — Social Creatives &amp; Graphics</div>
+        <ul class="exp-desc">
+          <li>Designing high-quality social media creatives, marketing graphics, and brand visuals using Figma and Canva.</li>
+          <li>Maintaining visual consistency across campaigns by following brand guidelines and design systems.</li>
+          <li>Collaborating with marketing and content teams to produce engaging visual content for digital platforms.</li>
+          <li>Improving audience engagement through trend-driven creative designs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Jun 2025 — Jul 2025</div>
+        <div class="exp-company">Happiness Pro, Remote</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">UI/UX Intern — E-Commerce Redesign</div>
+        <ul class="exp-desc">
+          <li>Led end-to-end redesign of an e-commerce clothing brand website to improve product discovery and checkout experience.</li>
+          <li>Conducted heuristic evaluation and competitive research, identifying 12 UX friction points.</li>
+          <li>Created mobile-first wireframes, prototypes, and a UI style guide covering colour, typography, and grid systems.</li>
+          <li>Documented full case study — user research, personas, journey maps, usability insights, and final design.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Jul 2024 — May 2025</div>
+        <div class="exp-company">PDEU — Science &amp; Technical Committee</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">PR &amp; Marketing Head</div>
+        <ul class="exp-desc">
+          <li>Scaled Instagram engagement through data-driven campaigns.</li>
+          <li>Designed graphics, posters, and event creatives using Figma &amp; Canva.</li>
+          <li>Integrated interactive campaigns with QR-based registrations.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">2023 — 2024</div>
+        <div class="exp-company">Personal Project</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Smart Expense Tracker — Frontend Developer &amp; Designer</div>
+        <ul class="exp-desc">
+          <li>Designed intuitive, mobile-first UI in Figma — wireframes, prototypes, and reusable design system.</li>
+          <li>Built responsive React frontend with reusable Tailwind components for UI consistency.</li>
+          <li>Added interactive spending analytics using Chart.js to help users identify monthly patterns.</li>
+          <li>Integrated REST APIs + Redux Toolkit for smooth CRUD operations and real-time state updates.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <p class="section-label" style="justify-content:center;">Resume</p>
+  <h2 class="section-title" style="margin: 0 auto 1rem; text-align:center; max-width:100%;">My full background, one page.</h2>
+  <p style="color:var(--mid); text-align:center; font-weight:300;">B.Tech Computer Engineering · CGPA 8.5/10 · PDEU Gandhinagar</p>
+  <div class="resume-embed">
+    <iframe src="isharesume.pdf" title="Isha Sojitra Resume"></iframe>
+  </div>
+  <div class="resume-dl">
+    <a href="isharesume.pdf" download class="btn btn-primary">Download Resume</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2 class="section-title">Let's work together.</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>Whether you're looking for a designer for your brand, a collaborator on a product, or just want to say hello — I'd love to hear from you.</p>
+      <div class="contact-links">
+        <a href="mailto:ishasojitra5@gmail.com" class="contact-link">
+          <div>
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-val">ishasojitra5@gmail.com</span>
+          </div>
+        </a>
+        <a href="tel:+916353040891" class="contact-link">
+          <div>
+            <span class="contact-link-label">Phone</span>
+            <span class="contact-link-val">+91 63530 40891</span>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/isha-sojitra/" target="_blank" class="contact-link">
+          <div>
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-val">linkedin.com/in/isha-sojitra</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Jane Doe"/>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="jane@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell me about your project..."></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="handleFormSubmit()" style="width:100%;">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Isha Sojitra</span>
+  <span>UI/UX Designer &amp; Frontend Developer · Gandhinagar, India</span>
+  <span>© 2025 — All rights reserved</span>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <div class="lightbox-inner" id="lightboxInner">
+    <div id="lightboxMedia"></div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<script>
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Video hover play
+  document.querySelectorAll('.work-item video').forEach(v => {
+    const item = v.closest('.work-item');
+    item.addEventListener('mouseenter', () => v.play());
+    item.addEventListener('mouseleave', () => { v.pause(); v.currentTime = 0; });
+  });
+
+  // Filter
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.work-item').forEach(item => {
+        item.style.display = (filter === 'all' || item.dataset.type === filter) ? '' : 'none';
+      });
+    });
+  });
+
+  // Lightbox
+  function openLightbox(src, caption) {
+    document.getElementById('lightboxMedia').innerHTML = `<img src="${src}" alt="${caption}"/>`;
+    document.getElementById('lightboxCaption').textContent = caption;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function openVideoLightbox(src, caption) {
+    document.getElementById('lightboxMedia').innerHTML = `<video src="${src}" controls autoplay style="max-width:90vw;max-height:80vh;border-radius:2px;"></video>`;
+    document.getElementById('lightboxCaption').textContent = caption;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(e) {
+    if (e && e.target !== document.getElementById('lightbox') && !e.target.classList.contains('lightbox-close')) return;
+    document.getElementById('lightbox').classList.remove('active');
+    document.getElementById('lightboxMedia').innerHTML = '';
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox({target: document.getElementById('lightbox')}); });
+
+  // Contact form
+  function handleFormSubmit() {
+    const inputs = document.querySelectorAll('.contact-form input, .contact-form textarea');
+    let ok = true;
+    inputs.forEach(i => { if (!i.value.trim()) ok = false; });
+    if (!ok) { alert('Please fill in all fields.'); return; }
+    const name = inputs[0].value;
+    alert(`Thanks, ${name}! Your message has been received. I'll get back to you soon.`);
+    inputs.forEach(i => i.value = '');
+  }
+
+  // Scroll fade in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('section, .exp-item').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
